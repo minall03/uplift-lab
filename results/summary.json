@@ -1,0 +1,157 @@
+{
+ "simulation": [
+  {
+   "n": 1000,
+   "learner": "S-learner",
+   "rmse_vs_true_effect": 0.623,
+   "corr": 0.954,
+   "qini_auc": 7803.0
+  },
+  {
+   "n": 1000,
+   "learner": "T-learner",
+   "rmse_vs_true_effect": 0.529,
+   "corr": 0.93,
+   "qini_auc": 7490.4
+  },
+  {
+   "n": 1000,
+   "learner": "X-learner",
+   "rmse_vs_true_effect": 0.355,
+   "corr": 0.969,
+   "qini_auc": 7781.3
+  },
+  {
+   "n": 1000,
+   "learner": "oracle (true effect)",
+   "rmse_vs_true_effect": 0.0,
+   "corr": 1.0,
+   "qini_auc": 8003.0
+  },
+  {
+   "n": 1000,
+   "learner": "constant ATE (no targeting)",
+   "rmse_vs_true_effect": 1.412,
+   "corr": 0.0,
+   "qini_auc": 0.0
+  },
+  {
+   "n": 5000,
+   "learner": "S-learner",
+   "rmse_vs_true_effect": 0.376,
+   "corr": 0.985,
+   "qini_auc": 7903.4
+  },
+  {
+   "n": 5000,
+   "learner": "T-learner",
+   "rmse_vs_true_effect": 0.312,
+   "corr": 0.976,
+   "qini_auc": 7806.9
+  },
+  {
+   "n": 5000,
+   "learner": "X-learner",
+   "rmse_vs_true_effect": 0.187,
+   "corr": 0.991,
+   "qini_auc": 7934.8
+  },
+  {
+   "n": 5000,
+   "learner": "oracle (true effect)",
+   "rmse_vs_true_effect": 0.0,
+   "corr": 1.0,
+   "qini_auc": 8003.0
+  },
+  {
+   "n": 5000,
+   "learner": "constant ATE (no targeting)",
+   "rmse_vs_true_effect": 1.412,
+   "corr": 0.0,
+   "qini_auc": 0.0
+  },
+  {
+   "n": 20000,
+   "learner": "S-learner",
+   "rmse_vs_true_effect": 0.38,
+   "corr": 0.989,
+   "qini_auc": 7946.2
+  },
+  {
+   "n": 20000,
+   "learner": "T-learner",
+   "rmse_vs_true_effect": 0.229,
+   "corr": 0.988,
+   "qini_auc": 7924.0
+  },
+  {
+   "n": 20000,
+   "learner": "X-learner",
+   "rmse_vs_true_effect": 0.126,
+   "corr": 0.997,
+   "qini_auc": 8010.1
+  },
+  {
+   "n": 20000,
+   "learner": "oracle (true effect)",
+   "rmse_vs_true_effect": 0.0,
+   "corr": 1.0,
+   "qini_auc": 8003.0
+  },
+  {
+   "n": 20000,
+   "learner": "constant ATE (no targeting)",
+   "rmse_vs_true_effect": 1.412,
+   "corr": 0.0,
+   "qini_auc": 0.0
+  }
+ ],
+ "nsw": {
+  "n": 445,
+  "ate": 1794.0,
+  "arms": [
+   185,
+   260
+  ],
+  "learners": {
+   "S-learner": {
+    "qini_auc": 32497,
+    "ci95": [
+     -142132,
+     185572
+    ]
+   },
+   "T-learner": {
+    "qini_auc": -79359,
+    "ci95": [
+     -219332,
+     90900
+    ]
+   },
+   "X-learner": {
+    "qini_auc": -92781,
+    "ci95": [
+     -260069,
+     67808
+    ]
+   },
+   "random score": {
+    "qini_auc": -2337
+   }
+  },
+  "top_vs_bottom_half": {
+   "S-learner": {
+    "top_half_effect": 2102,
+    "bottom_half_effect": 1408
+   },
+   "T-learner": {
+    "top_half_effect": 1539,
+    "bottom_half_effect": 2125
+   },
+   "X-learner": {
+    "top_half_effect": 981,
+    "bottom_half_effect": 2658
+   }
+  }
+ }
+}
