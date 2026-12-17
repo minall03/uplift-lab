@@ -1,5 +1,5 @@
 import json, numpy as np, pandas as pd, matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
-from uplift.models import LEARNERS, qini_curve, qini_auc, bootstrap_ci
+from uplift.models import LEARNERS, qini_curve, qini_auc, bootstrap_ci, half_effects
 R = {}
 # ---------- 1. simulation with KNOWN individual effects: can each learner recover them? ----------
 def sim(n, seed, rct=True):
@@ -31,7 +31,7 @@ for name, s in scores.items():
 rs = np.random.default_rng(1).normal(size=len(d)); a = qini_auc(rs, t, y); out["learners"]["random score"] = dict(qini_auc=round(a))
 top = {}
 for name, s in scores.items():
-    m = s >= np.quantile(s, .5); top[name] = dict(top_half_effect=round(float(y[m & (t == 1)].mean() - y[m & (t == 0)].mean())), bottom_half_effect=round(float(y[~m & (t == 1)].mean() - y[~m & (t == 0)].mean())))
+    hi_, lo_ = half_effects(s, t, y); top[name] = dict(top_half_effect=None if hi_ is None else round(hi_), bottom_half_effect=None if lo_ is None else round(lo_))
 out["top_vs_bottom_half"] = top; R["nsw"] = out; print(json.dumps(out, indent=1))
 json.dump(R, open("results/summary.json", "w"), indent=1, default=float)
 fig, ax = plt.subplots(1, 2, figsize=(11, 3.8)); sub = sim_df[sim_df.learner.isin(LEARNERS)]

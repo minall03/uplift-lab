@@ -19,14 +19,28 @@ def x_learner(X, t, y, Xn, p=None):
 LEARNERS = {"S-learner": s_learner, "T-learner": t_learner, "X-learner": x_learner}
 
 def qini_curve(score, t, y, n=50):
-    """Incremental outcome gained by treating the top-k% by score, vs treating everyone (randomised data)."""
-    o = np.argsort(-score); t, y = t[o], y[o]; N = len(y); fr = np.linspace(0, 1, n + 1); out = []
-    ct, cc = np.cumsum(t), np.cumsum(1 - t); yt, yc = np.cumsum(y * t), np.cumsum(y * (1 - t))
-    for f in fr:
-        k = int(f * N)
-        if k == 0: out.append(0.0); continue
-        r = yt[k - 1] / max(ct[k - 1], 1) - yc[k - 1] / max(cc[k - 1], 1); out.append(r * k)
-    return fr, np.array(out)
+    """Incremental outcome gained by treating the top-k% by score, vs treating everyone (randomised data).
+
+    Rows with equal scores cannot be ranked against each other, so the curve is only evaluated where a
+    group of tied scores ends, and is a straight line in between. A prefix with no treated or no control
+    rows has no effect estimate, so it is skipped the same way.
+    """
+    o = np.argsort(-score, kind="stable"); score, t, y = score[o], t[o], y[o]; N = len(y)
+    if not 0 < t.sum() < N: raise ValueError("Qini needs both treated and control rows")
+    k = np.r_[np.flatnonzero(score[1:] != score[:-1]) + 1, N]        # rows taken at the end of each tie group
+    ct = np.cumsum(t)[k - 1]; cc = k - ct
+    ok = (ct > 0) & (cc > 0); k, ct, cc = k[ok], ct[ok], cc[ok]
+    gain = (np.cumsum(y * t)[k - 1] / ct - np.cumsum(y * (1 - t))[k - 1] / cc) * k
+    fr = np.linspace(0, 1, n + 1)
+    return fr, np.interp(fr * N, np.r_[0, k], np.r_[0.0, gain])
+
+def half_effects(score, t, y):
+    """Treated-minus-control outcome in the top and bottom half by score; None if a half lacks either arm."""
+    top = score >= np.quantile(score, .5)
+    def effect(m):
+        a, b = y[m & (t == 1)], y[m & (t == 0)]
+        return float(a.mean() - b.mean()) if len(a) and len(b) else None
+    return effect(top), effect(~top)
 
 def qini_auc(score, t, y):
     fr, q = qini_curve(score, t, y); rand = q[-1] * fr
