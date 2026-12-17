@@ -1,15 +1,15 @@
 n,learner,rmse_vs_true_effect,corr,qini_auc
-1000,S-learner,0.623,0.954,7803.0
+1000,S-learner,0.623,0.954,7803.3
 1000,T-learner,0.529,0.93,7490.4
 1000,X-learner,0.355,0.969,7781.3
 1000,oracle (true effect),0.0,1.0,8003.0
 1000,constant ATE (no targeting),1.412,0.0,0.0
-5000,S-learner,0.376,0.985,7903.4
+5000,S-learner,0.376,0.985,7903.5
 5000,T-learner,0.312,0.976,7806.9
 5000,X-learner,0.187,0.991,7934.8
 5000,oracle (true effect),0.0,1.0,8003.0
 5000,constant ATE (no targeting),1.412,0.0,0.0
-20000,S-learner,0.38,0.989,7946.2
+20000,S-learner,0.38,0.989,7945.3
 20000,T-learner,0.229,0.988,7924.0
 20000,X-learner,0.126,0.997,8010.1
 20000,oracle (true effect),0.0,1.0,8003.0

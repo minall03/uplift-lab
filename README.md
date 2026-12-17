@@ -18,12 +18,15 @@ Out-of-fold scores, 5-fold, 200 bootstrap resamples:
 
 | Score | Qini area ($) | 95% CI |
 |---|---|---|
-| S-learner | 32,497 | -142,132 to 185,572 |
-| T-learner | -79,359 | -219,332 to 90,900 |
-| X-learner | -92,781 | -260,069 to 67,808 |
-| Random | -2,337 | n/a |
+| S-learner | 32,424 | -141,639 to 188,846 |
+| T-learner | -78,514 | -218,850 to 91,768 |
+| X-learner | -92,182 | -259,383 to 66,897 |
+| Random | -1,254 | n/a |
 
-**Honest conclusion: with 445 people, no learner beats random targeting; every interval spans zero.** Models that shine at n=20,000 in simulation have no reliable signal here, and the top-half vs bottom-half effects even flip sign between learners. The program effect is real (the trial shows it); who benefits most is not identifiable from this sample.
+**Honest conclusion: with 445 people, no learner beats random targeting; every interval spans zero.** Models that shine at n=20,000 in simulation have no reliable signal here, and even which half gains more (top or bottom by predicted uplift) depends on the learner. The program effect is real (the trial shows it); who benefits most is not identifiable from this sample.
+
+## Tied scores
+People with the same score can't be ranked against each other, so the Qini curve is only measured where a group of tied scores ends and is a straight line in between. A score that is the same for everyone therefore has exactly the random-targeting area, zero, however the rows are sorted. The same applies to a top-k slice that happens to contain only treated or only control rows: it has no effect estimate and is skipped. An earlier version broke ties by row order, which mattered because the NSW file lists all treated rows first.
 
 ## Run
 `pip install -r requirements.txt && python run_study.py && pytest`

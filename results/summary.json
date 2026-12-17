@@ -5,7 +5,7 @@
    "learner": "S-learner",
    "rmse_vs_true_effect": 0.623,
    "corr": 0.954,
-   "qini_auc": 7803.0
+   "qini_auc": 7803.3
   },
   {
    "n": 1000,
@@ -40,7 +40,7 @@
    "learner": "S-learner",
    "rmse_vs_true_effect": 0.376,
    "corr": 0.985,
-   "qini_auc": 7903.4
+   "qini_auc": 7903.5
   },
   {
    "n": 5000,
@@ -75,7 +75,7 @@
    "learner": "S-learner",
    "rmse_vs_true_effect": 0.38,
    "corr": 0.989,
-   "qini_auc": 7946.2
+   "qini_auc": 7945.3
   },
   {
    "n": 20000,
@@ -115,28 +115,28 @@
   ],
   "learners": {
    "S-learner": {
-    "qini_auc": 32497,
+    "qini_auc": 32424,
     "ci95": [
-     -142132,
-     185572
+     -141639,
+     188846
     ]
    },
    "T-learner": {
-    "qini_auc": -79359,
+    "qini_auc": -78514,
     "ci95": [
-     -219332,
-     90900
+     -218850,
+     91768
     ]
    },
    "X-learner": {
-    "qini_auc": -92781,
+    "qini_auc": -92182,
     "ci95": [
-     -260069,
-     67808
+     -259383,
+     66897
     ]
    },
    "random score": {
-    "qini_auc": -2337
+    "qini_auc": -1254
    }
   },
   "top_vs_bottom_half": {
